@@ -1,7 +1,6 @@
 import cv2
 import numpy as np 
 import os
-import shutil
 
 
 WINDOW_NAME = "Draw contour"
@@ -25,10 +24,8 @@ def on_mouse(event, x, y, flags, param):
 
 if __name__ == "__main__":
     try:
-        shutil.rmtree(OUTPUT_LABEL, ignore_errors=True)
-        shutil.rmtree(IMAGES_COPY_FOLDER, ignore_errors=True)
-        os.mkdir(OUTPUT_LABEL)
-        os.mkdir(IMAGES_COPY_FOLDER)
+        os.mkdir(OUTPUT_LABEL, exist_ok=True)
+        os.mkdir(IMAGES_COPY_FOLDER, exist_ok=True)
 
         images = []
         points = []
