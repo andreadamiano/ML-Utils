@@ -5,10 +5,10 @@ import os
 
 WINDOW_NAME = "Draw contour"
 IMAGES_FOLDER = r"C:\Projects\Shell-Utils\Azure storage account\downloads\WASTE_QUALITY_PAPER"
-IMAGES_COPY_FOLDER = "./images"
-OUTPUT_LABEL = "./labels"
+IMAGES_COPY_FOLDER = r"C:\Analisi Tecniche\Hera\dataset\trash bin"
+OUTPUT_LABEL = r"C:\Analisi Tecniche\Hera\dataset\trash bin labels"
 BLACKLIST_FILE = "./blacklist.txt"
-WRITE_BLACKLIST = False
+WRITE_BLACKLIST = True
 
 def on_mouse(event, x, y, flags, param):
     if event == cv2.EVENT_LBUTTONDOWN:
@@ -24,8 +24,8 @@ def on_mouse(event, x, y, flags, param):
 
 if __name__ == "__main__":
     try:
-        os.mkdir(OUTPUT_LABEL, exist_ok=True)
-        os.mkdir(IMAGES_COPY_FOLDER, exist_ok=True)
+        os.makedirs(OUTPUT_LABEL, exist_ok=True)
+        os.makedirs(IMAGES_COPY_FOLDER, exist_ok=True)
 
         images = []
         points = []
