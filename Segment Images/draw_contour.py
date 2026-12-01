@@ -72,7 +72,12 @@ if __name__ == "__main__":
                 contour = np.asarray(points, dtype=np.int32).reshape((-1, 1, 2))
                 cv2.polylines(display_img, [contour], isClosed=True, color=(0, 255, 0), thickness=2)
                 cv2.imshow(WINDOW_NAME, display_img)
-                key = cv2.waitKey(0)
+
+                #wait for either q,r,Esc being pressed to iterate over the next image to be segmented
+                while True:
+                    key = cv2.waitKey(0) & 0xFF
+                    if key in (ord("q"), ord("r"), 27):
+                        break
 
             if key == ord("r"):
                 points = []
